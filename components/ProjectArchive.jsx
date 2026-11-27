@@ -10,10 +10,10 @@ export default function ProjectArchive() {
   return <section className="archive content-section" id="projects" tabIndex="-1" aria-labelledby="archive-heading">
     <div className="section-head">
       <div><p className="section-kicker"><i /> PROJECT ARCHIVE</p><h2 id="archive-heading">Selected work<span>.</span></h2></div>
-      <a className="text-link" href={github + '?tab=repositories'} target="_blank" rel="noreferrer">All repositories <Icon name="upRight" size={15} /></a>
+      <a className="text-link" href="/projects/">All projects <Icon name="upRight" size={15} /></a>
     </div>
     <div className="project-grid">{projects.map((project, index) =>
-      <button className={'project-card' + (index === 0 ? ' featured' : '')} key={project.title} onClick={() => setSelected(project)} aria-label={'View ' + project.title + ' project'}>
+      <button className="project-card" key={project.title} onClick={() => setSelected(project)} aria-label={'View ' + project.title + ' project'}>
         <div className={'project-visual project-' + index}><img src={'/media/' + project.image} loading="lazy" alt={project.alt} /><span className="visual-corner" /></div>
         <div className="project-info">
           <p className="micro category">{index === 0 && <span className="feature-tag">FEATURED</span>}{project.category}</p>

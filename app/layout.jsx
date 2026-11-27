@@ -1,4 +1,6 @@
 import './globals.css'
+import './revision.css'
+import Shell from '../components/Shell'
 
 export const metadata = {
   metadataBase: new URL('https://parikshat-lunarfolio.earnedflute5.chatgpt.site'),
@@ -15,12 +17,13 @@ export const viewport = { themeColor: '#0b0c0c' }
 
 export default function Layout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{__html:"try{if(!sessionStorage.getItem('lunar-entered'))document.documentElement.dataset.entryLoading='true'}catch{}"}} />
         <link rel="preload" as="font" href="/fonts/barlow-condensed-bold.woff2" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" as="image" href="/media/arrival.webp" fetchPriority="high" />
       </head>
-      <body>{children}</body>
+      <body><Shell>{children}</Shell></body>
     </html>
   )
 }
