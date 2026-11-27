@@ -1,4 +1,5 @@
 export const introDuration = 3400
+export const nightSkyPhoto = '/media/night-sky.webp'
 export const homePhotos = ['cosmic-cliffs.webp', 'arrival.webp']
 export const sectionPhotos = {
   projects: 'cosmic-reef.webp',
@@ -30,6 +31,8 @@ export const bootScript = `(() => {
   if (!internal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.lunarIntroUntil = performance.now() + ${introDuration};
     root.dataset.entryLoading = 'true';
+    const sky = document.createElement('link');
+    sky.rel = 'preload'; sky.as = 'image'; sky.href = ${JSON.stringify(nightSkyPhoto)}; document.head.appendChild(sky);
     setTimeout(() => delete root.dataset.entryLoading, ${introDuration});
   }
 })();`

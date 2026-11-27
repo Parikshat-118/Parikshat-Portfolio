@@ -51,7 +51,7 @@ html[data-entry-loading] body::before {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: radial-gradient(ellipse at 52% 59%, #172346, #060a15 70%);
+  background: #040507;
 }
 .entry {
   position: fixed;
@@ -65,62 +65,33 @@ html[data-entry-loading] body::before {
   border: 0;
   overflow: hidden;
   color: var(--text);
-  background: #070a17;
+  background: #040507;
 }
 .entry::backdrop { background: transparent }
-.solar-stage, .solar-stage canvas { position: absolute; inset: 0; width: 100%; height: 100% }
-.solar-stage { background: radial-gradient(ellipse at 52% 59%, #172346, #060a15 70%) }
-.solar-planets { pointer-events: none }
-.load-mark {
-  position: absolute;
-  top: 15%;
-  inset-inline: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  width: max-content;
-  max-width: 100%;
-  margin-inline: auto;
-  font: 700 clamp(52px, 7.6vw, 112px)/.95 var(--display);
-  letter-spacing: .09em;
-  color: #fff0db;
-  text-shadow: 0 5px 25px #030610, 0 0 35px #19273699;
-  pointer-events: none;
-  animation: intro-appear .82s cubic-bezier(.2,.65,.3,1) both;
-}
-.load-mark svg { color: #ff9e5c }
-.load-mark span { margin-right: -.09em }
-@keyframes intro-appear {
-  from { opacity: 0; transform: translateY(8px); letter-spacing: .14em }
-  to { opacity: 1; transform: translateY(0); letter-spacing: .09em }
-}
+.intro-sky { position: absolute; inset: 0; width: 100%; height: 100% }
+.intro-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .intro-skip {
   position: absolute;
-  right: max(26px, env(safe-area-inset-right));
-  bottom: max(25px, env(safe-area-inset-bottom));
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 11px;
-  border: 1px solid #91afd34a;
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid #d9dce136;
   border-radius: 4px;
-  background: #080f1a96;
-  color: #e2e9f5;
+  background: #080a10ad;
+  color: #e2e3e6;
   font-size: 12px;
 }
-.intro-skip:hover { border-color: #ff9e5c }
-.intro-status {
+.intro-skip:hover { border-color: #e2e3e6 }
+.intro-credit {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  left: max(24px, env(safe-area-inset-left));
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 12px);
+  color: #b2b2ba;
+  font-size: 10px;
+  text-shadow: 0 1px 3px #000;
 }
-@media (max-aspect-ratio: 93/100) {
-  .load-mark { top: 14%; font-size: clamp(45px, 12vw, 75px); gap: 8px }
-  .load-mark svg { width: 31px; height: 31px }
-  .intro-skip { right: 17px; bottom: 25px }
-}
+.intro-credit:hover { color: #fff }
