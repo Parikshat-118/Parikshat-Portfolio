@@ -1,4 +1,4 @@
-export const introDuration = 4700
+export const introDuration = 3400
 export const homePhotos = ['cosmic-cliffs.webp', 'arrival.webp']
 export const sectionPhotos = {
   projects: 'cosmic-reef.webp',
@@ -9,7 +9,7 @@ export const sectionPhotos = {
 }
 export const photoUrl = name => '/media/' + name
 
-// The loader and no-JavaScript fallback use the route photograph.
+// Request the page photograph early so it is ready after the intro.
 export const bootScript = `(() => {
   const root = document.documentElement;
   const homePhotos = ${JSON.stringify(homePhotos)};
@@ -27,7 +27,7 @@ export const bootScript = `(() => {
   const preload = document.createElement('link');
   preload.rel = 'preload'; preload.as = 'image'; preload.href = '/media/' + photo; document.head.appendChild(preload);
   try { sessionStorage.setItem('lunar-home-photo', home); } catch {}
-  if (!internal) {
+  if (!internal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.lunarIntroUntil = performance.now() + ${introDuration};
     root.dataset.entryLoading = 'true';
     setTimeout(() => delete root.dataset.entryLoading, ${introDuration});
