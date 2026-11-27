@@ -33,7 +33,7 @@ The homepage fetches current LeetCode and GitHub counts through `/api/activity`.
 | `components/` | Navigation, project cards, animated intro, and contact form |
 | `data/` | Project directory, research details, and resume content |
 | `public/` | Images, fonts, and the downloadable resume |
-| `pages/api/` | API routes for local development |
+| `pages/api/` | API routes for local development and Vercel |
 | `server/` | Activity fetching, Orbit responses, and the production Worker |
 
 ## Production build
@@ -42,6 +42,15 @@ The homepage fetches current LeetCode and GitHub counts through `/api/activity`.
 npm run build
 ```
 
-The build exports the pages to `out/` and packages the site and its API routes into `dist/server/index.js` for Worker hosting.
+The local production build exports the pages to `out/` and packages the site and its API routes into `dist/server/index.js` for Worker hosting.
+
+## Deploy on Vercel
+
+1. Push the latest `main` branch to GitHub.
+2. Import the repository into Vercel. Select **Next.js**, use the repository root as the Root Directory, and leave the Build Command and Output Directory at their defaults.
+3. Enable **Automatically expose System Environment Variables** in the project's environment variable settings. Vercel sets `VERCEL=1` so the build uses the standard Next.js runtime and serves both API routes.
+4. Deploy the project. Add the optional integration keys from the table above in Vercel's **Environment Variables** settings if you use them.
+
+For an existing Vercel project connected to this repository, switch the framework preset to **Next.js**, clear any custom Vite build or output settings, and redeploy from `main`.
 
 Image credits are available in the site's footer.

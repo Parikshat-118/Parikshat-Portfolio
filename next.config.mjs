@@ -1,5 +1,7 @@
+const buildForWorker = process.env.NODE_ENV === 'production' && process.env.VERCEL !== '1'
+
 const nextConfig = {
-  output: process.env.NODE_ENV === 'production' ? 'export' : undefined,
+  output: buildForWorker ? 'export' : undefined,
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,

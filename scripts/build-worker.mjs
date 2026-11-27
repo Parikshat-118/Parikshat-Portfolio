@@ -1,5 +1,9 @@
 import {readdir,readFile,mkdir,writeFile} from 'node:fs/promises'
 import path from 'node:path'
+
+// Vercel serves the pages and API routes from the Next.js build.
+if (process.env.VERCEL === '1') process.exit(0)
+
 const assets={}
 async function collect(dir,base=''){
  for(const entry of await readdir(dir,{withFileTypes:true})){
