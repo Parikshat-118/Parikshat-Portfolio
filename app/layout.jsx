@@ -1,6 +1,7 @@
 import './globals.css'
 import './revision.css'
 import Shell from '../components/Shell'
+import {bootScript} from '../components/scenes'
 
 export const metadata = {
   metadataBase: new URL('https://parikshat-lunarfolio.earnedflute5.chatgpt.site'),
@@ -19,9 +20,8 @@ export default function Layout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{__html:"try{if(!sessionStorage.getItem('lunar-entered'))document.documentElement.dataset.entryLoading='true'}catch{}"}} />
+        <script dangerouslySetInnerHTML={{__html:bootScript}} />
         <link rel="preload" as="font" href="/fonts/barlow-condensed-bold.woff2" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" as="image" href="/media/arrival.webp" fetchPriority="high" />
       </head>
       <body><Shell>{children}</Shell></body>
     </html>

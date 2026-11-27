@@ -1,8 +1,8 @@
 'use client'
-import {useEffect,useRef,useState} from 'react'
-import {Icon,OrbitMark} from './Icons'
+import {useEffect,useRef} from 'react'
+import {OrbitMark} from './Icons'
 
-function Globe({onReady}) {
+function Globe() {
   const host=useRef(null)
   const rotation=useRef({x:.13,y:3.4})
   const drag=useRef(null)
@@ -14,7 +14,6 @@ function Globe({onReady}) {
   useEffect(()=>{
     let closed=false, dispose=()=>{}
     const node=host.current
-    const fallback=()=>{if(!closed)onReady()}
     async function render(){
       const T=await import('three')
       if(closed)return
@@ -38,18 +37,18 @@ function Globe({onReady}) {
       const texture=new T.TextureLoader().load('/media/moon-map.jpg',()=>{
         if(closed)return
         texture.colorSpace=T.SRGBColorSpace;material.map=texture;material.needsUpdate=true
-        node.appendChild(renderer.domElement);node.classList.add('rendered');onReady()
+        node.appendChild(renderer.domElement);node.classList.add('rendered')
         renderer.setAnimationLoop(now=>{
           if(document.hidden||now-then<31)return
           if(!motion.matches&&!drag.current)rotation.current.y+=Math.min(now-then,50)*.000055
           then=now;globe.rotation.set(rotation.current.x,rotation.current.y,-.1);renderer.render(scene,camera)
         })
-      },undefined,fallback)
+      })
       dispose=()=>{resize.disconnect();renderer.setAnimationLoop(null);texture.dispose();material.dispose();geometry.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove()}
     }
-    render().catch(fallback)
+    render().catch(()=>{/* The textured CSS globe remains available. */})
     return ()=>{closed=true;dispose()}
-  },[onReady])
+  },[])
   return <div ref={host} className="entry-globe" tabIndex={0} role="group" aria-label="Rotate the Moon by dragging or using arrow keys"
     onPointerDown={e=>{drag.current=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId)}}
     onPointerMove={e=>{if(drag.current){rotate(e.clientX-drag.current[0],e.clientY-drag.current[1]);drag.current=[e.clientX,e.clientY]}}}
@@ -57,17 +56,24 @@ function Globe({onReady}) {
 }
 export default function Entry({leave}){
   const ref=useRef(null)
-  const [ready,setReady]=useState(false)
-  const readyCallback=useRef(()=>setReady(true))
+  const meter=useRef(null)
   useEffect(()=>{
-    const node=ref.current;node.showModal();delete document.documentElement.dataset.entryLoading
-    const previous=document.body.style.overflow;document.body.style.overflow='hidden'
-    return ()=>{document.body.style.overflow=previous;node.close()}
-  },[])
-  return <dialog ref={ref} className="entry" aria-labelledby="welcome-title" onCancel={e=>{e.preventDefault();leave()}}>
-    <div className="entry-top"><span className="brand"><OrbitMark/><span>LUNARFOLIO</span></span><span className="micro">PARIKSHAT SINGH</span></div>
-    <div className="entry-body"><div className="entry-copy"><p className="section-kicker"><i/> LUNAR APPROACH</p><h2 id="welcome-title">Hello from<br/>orbit<span>.</span></h2><p>Explore my work in AI, software, and interactive worlds.</p><button autoFocus className="primary" onClick={leave}>Enter Lunarfolio <Icon name="arrow"/></button></div>
-    <div className="globe-field"><div className="orbital-line"/><Globe onReady={readyCallback.current}/><span className="micro drag-label">↔ DRAG TO ROTATE</span></div></div>
-    <div className="entry-bottom micro"><span role="status">{ready?'●  LUNAR VIEW READY':'◌  LOADING LUNAR VIEW'}</span><span>EARTH’S MOON</span></div>
+    const dialog=ref.current
+    const remaining=Math.max(0,window.lunarIntroUntil-performance.now())
+    if(!remaining){leave();return}
+    dialog.showModal()
+    delete document.documentElement.dataset.entryLoading
+    const overflow=document.body.style.overflow
+    document.body.style.overflow='hidden'
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+    const fill=meter.current.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:remaining,fill:'forwards'})
+    const fade=reduced?null:dialog.animate([{opacity:1},{opacity:0}],{duration:Math.min(400,remaining),delay:Math.max(0,remaining-400),fill:'forwards'})
+    const finish=setTimeout(leave,remaining)
+    return ()=>{clearTimeout(finish);fill.cancel();fade?.cancel();dialog.close();document.body.style.overflow=overflow}
+  },[leave])
+  return <dialog ref={ref} className="entry" aria-label="Opening Lunarfolio" onCancel={e=>{e.preventDefault();leave()}}>
+    <div className="load-mark"><OrbitMark size={26}/><span>LUNARFOLIO</span></div>
+    <div className="load-globe"><Globe/></div>
+    <div className="load-caption"><span role="status">Loading Lunarfolio</span><div className="load-track" aria-hidden="true"><i ref={meter}/></div></div>
   </dialog>
 }

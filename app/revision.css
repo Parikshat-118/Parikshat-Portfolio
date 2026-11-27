@@ -20,27 +20,40 @@ input[type=search],.guide-dialog input{padding:12px 15px;color:var(--text);backg
 .resume-sheet>.primary{margin-bottom:34px}.resume-block{grid-template-columns:minmax(150px,.43fr) 1fr}.resume-block p+p{margin-top:12px}
 #contact .page-title{margin-block:18px 0}.contact-orbit{pointer-events:none}
 .guide-dialog{padding:30px;width:min(530px,94vw)}.guide-dialog h2{margin-top:12px}.chat-log{max-height:min(40svh,360px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;margin:18px 0;scrollbar-width:thin}.bubble{padding:13px 15px;background:#20211e;border-radius:3px;line-height:1.5}.bubble small{font:500 9px var(--mono);color:var(--accent);display:block;margin:5px 0}.bubble p{font-size:14px;white-space:pre-line;overflow-wrap:anywhere}.bubble a{margin:8px 12px 0 0}.bubble.user{align-self:flex-end;background:#34271f}.prompts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.prompts button{border:1px solid var(--line);border-radius:2px;padding:6px 8px;font-size:11px}.guide-dialog form{display:flex;gap:8px}.guide-dialog input{flex:1;min-width:0}.guide-dialog button:disabled{opacity:.5}
-/* Full-screen lunar entry */
-.entry{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0 var(--gutter);margin:0;color:var(--text);border:0;background:radial-gradient(ellipse at 75% 50%,#282722 0%,#101110 37%,#090a0a 70%);overflow:auto;isolation:isolate}
-.entry[open]{display:grid;grid-template-rows:75px 1fr 62px}
-.entry::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(1px 1px at 28px 21px,#bbb9ae 50%,transparent),radial-gradient(1.2px 1.2px at 70px 55px,#7c8278 50%,transparent);background-size:157px 183px,251px 235px;opacity:.58}
-.entry::backdrop{background:#090a0a}.entry-top,.entry-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px}.entry-top{border-bottom:1px solid #85867b44}.entry-top>.micro,.entry-bottom{color:#bbbcb1}.entry-bottom{border-top:1px solid #85867b44}.entry-bottom span:first-child{color:var(--accent)}
-.entry-body{position:relative;display:flex;align-items:center;min-height:370px}
-.entry-copy{position:relative;z-index:2;pointer-events:none;max-width:46%}
-.entry-copy h2{font:700 clamp(80px,9vw,160px)/.84 var(--display);letter-spacing:-.026em;margin:24px 0}
-.entry-copy p:not(.section-kicker){max-width:330px;font-size:clamp(15px,1.2vw,20px);line-height:1.55;color:#c7c8bb}
-.entry-copy .primary{pointer-events:auto;margin-top:27px}
-.globe-field{position:absolute;right:0;width:min(56vw,69vh);aspect-ratio:1;display:grid;place-items:center}
-.entry-globe{position:relative;z-index:1;width:90%;aspect-ratio:1;touch-action:none;cursor:grab;border-radius:50%;background:radial-gradient(circle at 23% 30%,#ffffff15,transparent 40%,#080a09ee 82%),url('/media/moon-map.jpg') center/205% 100%}
-.entry-globe:active{cursor:grabbing}.entry-globe.rendered{background:none}.entry-globe canvas{width:100%;height:100%;display:block}
-.orbital-line{position:absolute;inset:1%;border-radius:50%;border:1px solid #a79a823d}.orbital-line::before{content:'';position:absolute;top:14%;left:14%;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px #ff7745}
-.drag-label{position:absolute;bottom:-19px;color:#c8c7bb;font-size:9px;letter-spacing:.18em}
+/* The photograph sits beneath the shared navigation and every page. */
+body{isolation:isolate}
+.sky-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#20232a;background-image:linear-gradient(90deg,rgba(8,10,14,.59),rgba(7,9,13,.12) 78%),var(--sky-photo,url('/media/cosmic-cliffs.webp'));background-size:cover;background-position:center}
+.topbar{background:rgba(10,12,16,.48);backdrop-filter:blur(12px);border-color:#ffffff28}
+.hero{background:transparent;height:calc(100svh - 74px)}
+.hero-shade{background:linear-gradient(0deg,rgba(9,11,15,.56),transparent 34%),linear-gradient(90deg,rgba(9,11,13,.22),transparent 62%)}
+.hero .intro,.hero .overline,.scene-caption,.flight-rail{text-shadow:0 1px 8px #020305b3}
+.hero .intro{color:#f5f1ea}
+.hero .overline,.hero .frame-count{color:#ffab85}
+.archive,.activity,.about,.contact{background:rgba(11,14,19,.47)}
+.project-card{background:rgba(14,17,21,.91)}
+.inner-page{max-width:none;background:linear-gradient(100deg,rgba(11,14,19,.68),rgba(11,14,19,.37))}
+.inner-page .repo-row,.inner-page .resume-block{border-color:#fffcdf44}
+.repo-row p:not(.micro),.resume-block p,.about-copy>p:not(.section-kicker),.directory-tools,.inner-page .lead{color:#e4e3df}
+.repo-links a{color:#ffb18d}
+.contact-orbit{opacity:.23}
+.space-fact,footer{background:rgba(13,16,20,.78)}
+footer{color:#e5e5de}
+.entry{position:fixed;inset:0;margin:0;padding:4vh 5vw;width:100%;max-width:none;height:100dvh;max-height:none;overflow:hidden;border:0;color:var(--text);background:linear-gradient(120deg,#101216d9,#0a0d13b8),var(--sky-photo,url('/media/cosmic-cliffs.webp')) center/cover}
+.entry[open]{display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;align-items:center}
+.entry::backdrop{background:transparent}
+.load-mark{display:flex;align-items:center;gap:8px;font:700 19px var(--display);letter-spacing:.04em;align-self:start}.load-mark svg{color:var(--accent)}
+.load-globe{position:relative;display:grid;place-items:center;width:min(53vh,66vw,510px);aspect-ratio:1;border:1px solid #eedbc35c;border-radius:50%}
+.load-globe::after{content:'';position:absolute;left:14%;top:14%;height:6px;width:6px;border-radius:50%;background:var(--accent);pointer-events:none}
+.entry-globe{width:95%;aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;background:radial-gradient(circle at 23% 30%,#ffffff15,transparent 40%,#080a09ee 82%),url('/media/moon-map.jpg') center/205% 100%}
+.entry-globe:active{cursor:grabbing}.entry-globe.rendered{background:none}.entry-globe canvas{display:block;width:100%;height:100%}
+.load-caption{align-self:start;text-align:center;margin-top:28px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.16em}
+.load-track{width:150px;height:2px;margin:15px auto 0;background:#ffffff3d}.load-track i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 @media(max-width:680px){
- .entry[open]{grid-template-rows:57px 1fr 40px}.entry-body{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:14px;padding:12px 0 22px}
- .entry-top>.micro,.entry-bottom{font-size:8px}.globe-field{align-self:center;position:relative;width:min(74vw,36dvh)}.drag-label{bottom:-6px;font-size:8px}
- .entry-copy{max-width:100%;margin-top:7px}.entry-copy h2{font-size:clamp(65px,10.8vh,100px);margin:12px 0}.entry-copy p:not(.section-kicker){font-size:14px;max-width:310px}.entry-copy .primary{margin-top:14px}
+ .hero{height:calc(100svh - 62px);min-height:580px}
+ .hero-shade{background:linear-gradient(0deg,#0a0c109e,transparent 84%)}
+ .topbar{backdrop-filter:none;background:#111318b8}
+ .sky-backdrop{background-position:62% center}
  .page-title{font-size:64px}.guide-open{padding:7px 9px;font-size:11px}.metrics{grid-template-columns:1fr}.metrics a{grid-template-columns:80px 1fr;align-items:center;padding:15px 0;gap:0 12px;border-bottom:1px solid var(--line)}.metrics a:last-child{border:0}.metrics strong{grid-row:span 2}.directory-tools{flex-direction:column;align-items:stretch}.repo-row,.resume-block{grid-template-columns:1fr;gap:12px}.repo-links{gap:20px}.guide-dialog{padding:21px 16px}.space-fact{padding-block:28px}.space-fact .micro{font-size:8px}
 }
-@media(max-height:540px) and (min-width:681px){.entry[open]{grid-template-rows:48px 1fr 35px}.entry-body{min-height:270px}.entry-copy h2{font-size:66px;margin:10px 0}.entry-copy .primary{margin-top:12px}}
 
-html[data-entry-loading] body::before{content:'Loading lunar view…';position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0b0c0c;color:var(--accent);font:500 13px var(--mono)}
+html[data-entry-loading] body::before{content:'Loading Lunarfolio';position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(#101319bc,#0b0e15cd),var(--sky-photo) center/cover;color:var(--text);font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em}

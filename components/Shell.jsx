@@ -1,5 +1,5 @@
 'use client'
-import {useEffect,useState} from 'react'
+import {useCallback,useEffect,useState} from 'react'
 import {usePathname} from 'next/navigation'
 import {Icon,OrbitMark} from './Icons'
 import Entry from './Entry'
@@ -13,7 +13,7 @@ export default function Shell({children}){
  const index=Math.max(0,nav.findIndex(([,href])=>(href.replace(/\/$/,'')||'/')===path))
  const [entry,setEntry]=useState(false),[guide,setGuide]=useState(false),[menu,setMenu]=useState(false)
  useEffect(()=>{
-   try{if(!sessionStorage.getItem('lunar-entered'))setEntry(true)}catch{setEntry(true)}
+   setEntry(performance.now() < (window.lunarIntroUntil || 0))
    let audio
    function click(e){
      if(!e.isTrusted||!e.target.closest?.('button:not(:disabled),a[href],summary'))return
@@ -29,8 +29,8 @@ export default function Shell({children}){
    document.addEventListener('click',click,true)
    return()=>{document.removeEventListener('click',click,true);audio?.close().catch(()=>{})}
  },[])
- function enter(){try{sessionStorage.setItem('lunar-entered','1')}catch{}setEntry(false)}
- return <><a className="skip-link" href="#main-content">Skip to content</a><header className="topbar" id="top"><a className="brand" href="/"><OrbitMark/><span>LUNARFOLIO</span></a>
+ const enter=useCallback(()=>setEntry(false),[])
+ return <><div className="sky-backdrop" aria-hidden="true"/><a className="skip-link" href="#main-content">Skip to content</a><header className="topbar" id="top"><a className="brand" href="/"><OrbitMark/><span>LUNARFOLIO</span></a>
  <nav className={'main-nav'+(menu?' open':'')} aria-label="Main navigation" id="main-nav" onKeyDown={e=>{if(e.key==='Escape')setMenu(false)}}>{nav.map(([name,href],i)=><a key={href} href={href} aria-current={index===i?'page':undefined}>{name}</a>)}</nav>
  <div className="header-controls"><button className="guide-open" onClick={()=>setGuide(true)}><OrbitMark size={18}/> Ask Orbit</button><button className="square menu-toggle" aria-label={menu?'Close navigation':'Open navigation'} aria-controls="main-nav" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Icon name={menu?'close':'menu'}/></button></div></header>
  <main id="main-content">{children}</main><SpaceFact pageIndex={index}/><Footer/><Cursor/>
