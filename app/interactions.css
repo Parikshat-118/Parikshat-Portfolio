@@ -1,0 +1,166 @@
+/* Fixed photo layers remain mounted while the next image fades in. */
+.sky-backdrop {
+  background-image: var(--sky-photo, url('/media/cosmic-cliffs.webp'));
+}
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+.sky-layer-visible { opacity: 1 }
+.sky-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #080a1099, #07090e2b 82%);
+}
+.topbar { background: #0a0c10a0 }
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: var(--gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #0b0d14ae;
+  color: #f1ede2;
+  text-shadow: 0 2px 4px #000;
+  border: 1px solid #eef0f13b;
+  border-radius: 100px;
+  padding: 9px 13px;
+}
+.hero-scroll:hover { border-color: var(--accent) }
+
+.ufo-cursor {
+  display: none;
+  position: fixed;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  z-index: 55;
+  filter: drop-shadow(0 0 4px #150a07) drop-shadow(0 0 4px #ff8d5680);
+}
+.ufo-cursor.visible { display: block }
+
+.guide-launcher {
+  position: fixed;
+  right: max(26px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  min-height: 44px;
+  border: 1px solid #ff986c9e;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 13px;
+  background: #18151b;
+  color: #fff0de;
+  box-shadow: 0 5px 24px #0009;
+}
+.guide-launcher:hover { background: #332320 }
+.guide-dialog {
+  position: fixed;
+  right: max(26px, env(safe-area-inset-right));
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 59px);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: min(370px, calc(100vw - 52px));
+  max-height: min(580px, calc(100dvh - 104px));
+  padding: 16px;
+  border: 1px solid #9b73617a;
+  border-radius: 13px;
+  background: #131218;
+  box-shadow: 0 15px 62px #000a;
+  animation: guide-in .24s ease-out both;
+}
+@keyframes guide-in {
+  from { transform: translateY(10px); opacity: 0 }
+  to { transform: translateY(0); opacity: 1 }
+}
+.chat-header { display: flex; align-items: center; gap: 8px }
+.guide-dialog .chat-header h2 { margin: 0; font: 700 20px/1.15 Body, sans-serif }
+.chat-close { margin-left: auto }
+.guide-dialog .chat-log { min-height: 72px }
+.guide-dialog .prompts button { background: #201c20 }
+.guide-dialog form input { width: 100% }
+.guide-dialog form .primary { padding: 0 12px }
+
+.resume-sheet .page-title {
+  font: 700 clamp(41px, 6vw, 82px)/1.12 Body, sans-serif;
+  letter-spacing: -.048em;
+}
+.resume-sheet .resume-block h3 { font: 700 clamp(19px, 2vw, 26px)/1.25 Body, sans-serif }
+.resume-sheet .resume-block p { line-height: 1.75 }
+.resume-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 32px }
+.research-section .section-head { margin-bottom: 24px }
+.research-section .section-head .page-title { margin-bottom: 0 }
+.paper-card {
+  max-width: 890px;
+  padding: clamp(20px, 3vw, 38px);
+  border: 1px solid #d7af9570;
+  border-radius: 4px;
+  background: #11131bdc;
+  scroll-margin-top: 95px;
+}
+.paper-card h3 {
+  max-width: 740px;
+  margin: 10px 0 16px;
+  font: 700 clamp(23px, 3.1vw, 40px)/1.16 Body, sans-serif;
+  text-wrap: pretty;
+}
+.paper-card p, .submission-note p { color: #e4e2df; line-height: 1.55 }
+.paper-card .accent { color: var(--accent) }
+.paper-card .paper-doi { margin: 8px 0 19px; font-size: 13px }
+.submission-note { margin-top: 26px }
+.submission-note h3 { margin-bottom: 6px; font-weight: 700 }
+
+.contact.content-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(25px, 6vw, 110px) }
+#contact .page-title { margin-top: 0; margin-bottom: 20px }
+.contact-copy > p { max-width: 27rem; color: #e4e2df; line-height: 1.55 }
+.contact-copy .email { font-size: clamp(14px, 1.7vw, 21px); overflow-wrap: anywhere }
+.contact-form { align-self: center; display: grid; gap: 15px; padding: clamp(17px, 2.3vw, 30px); background: #131419eb; border: 1px solid #a8a19375; border-radius: 6px }
+.contact-form label { display: grid; gap: 7px; font-size: 14px; font-weight: 600 }
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid #aaa6a364;
+  background: #0e0e12;
+  color: var(--text);
+  font: inherit;
+}
+.contact-form textarea { resize: vertical }
+.contact-submit { display: grid; justify-items: start; gap: 7px }
+.contact-submit small { color: #c7c5c6; line-height: 1.5 }
+
+@media(max-width: 900px) and (min-width: 681px) {
+  .topbar { grid-template-columns: 1fr auto }
+  .topbar .header-controls { display: none }
+}
+@media(max-width: 680px) {
+  .hero-scroll { bottom: 26px }
+  .sky-layer { object-position: 62% center }
+  .guide-launcher, .guide-dialog { right: max(14px, env(safe-area-inset-right)) }
+  .guide-launcher { bottom: max(15px, env(safe-area-inset-bottom)) }
+  .guide-dialog {
+    width: min(370px, calc(100vw - 28px));
+    bottom: calc(max(15px, env(safe-area-inset-bottom)) + 55px);
+  }
+  .contact.content-section { grid-template-columns: 1fr }
+  .research-section .section-head .text-link { white-space: normal }
+  footer { padding-bottom: 76px }
+}
+@media(prefers-reduced-motion: reduce) {
+  .sky-layer { transition: none }
+  .guide-dialog { animation: none }
+  .ufo-cursor.visible { display: none }
+}

@@ -2,7 +2,8 @@ import {Icon} from './Icons'
 export default function Footer(){return (    <footer>
       <span className="micro">© 2026 PARIKSHAT SINGH</span>
       <details className="credits"><summary>Image credits</summary><p>
-        <a href="https://esawebb.org/images/weic2205a/">Cosmic Cliffs</a> by NASA, ESA, CSA, and STScI.
+        <a href="https://esawebb.org/images/weic2212a/">Tarantula Nebula</a> by NASA, ESA, CSA, and STScI.
+        {' '}<a href="https://esawebb.org/images/weic2205a/">Cosmic Cliffs</a> by NASA, ESA, CSA, and STScI.
         {' '}<a href="https://esahubble.org/images/heic2007a/">Cosmic Reef</a> by NASA, ESA, and STScI.
         {' '}<a href="https://esawebb.org/images/weic2216a/">Pillars of Creation</a> by NASA, ESA, CSA, STScI, J. DePasquale, A. Koekemoer, and A. Pagan.
         {' '}Lunar landing artwork generated for this portfolio. <a href="https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/">Earthrise</a> by NASA/Bill Anders.

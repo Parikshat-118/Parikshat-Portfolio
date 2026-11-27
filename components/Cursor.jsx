@@ -1,37 +1,58 @@
 'use client'
-import {useEffect,useRef} from 'react'
+
+import { useEffect, useRef } from 'react'
+import { Saucer } from './Icons'
+
 export default function Cursor() {
-  const ring = useRef(null)
+  const ufo = useRef(null)
+
   useEffect(() => {
-    const query = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-    const node = ring.current
+    const media = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)')
+    const node = ufo.current
     let frame = 0
-    let x = 0, y = 0, targetX = 0, targetY = 0, initialized = false
+    let visible = false
+    let x, y, targetX, targetY
+
     function follow() {
-      x += (targetX - x) * 0.32
-      y += (targetY - y) * 0.32
+      x += (targetX - x) * 0.16
+      y += (targetY - y) * 0.16
       node.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'
-      frame = Math.abs(x - targetX) + Math.abs(y - targetY) > 0.5 ? requestAnimationFrame(follow) : 0
+      frame = Math.abs(x - targetX) + Math.abs(y - targetY) > 0.4 ? requestAnimationFrame(follow) : 0
+    }
+    function hide() {
+      visible = false
+      node.classList.remove('visible')
+      cancelAnimationFrame(frame)
+      frame = 0
     }
     function move(event) {
-      if (!query.matches || event.pointerType === 'touch' || event.target.closest('dialog')) { hide(); return }
-      targetX = event.clientX; targetY = event.clientY
-      if (!initialized) { x = targetX; y = targetY; initialized = true }
-      node.classList.add('visible')
-      node.classList.toggle('hovering', Boolean(event.target.closest('a,button')))
+      if (!media.matches || event.pointerType === 'touch') {
+        hide()
+        return
+      }
+      targetX = Math.min(innerWidth - 24, event.clientX + 16)
+      targetY = Math.min(innerHeight - 24, event.clientY + 15)
+      if (!visible) {
+        x = targetX
+        y = targetY
+        visible = true
+        node.classList.add('visible')
+      }
       if (!frame) frame = requestAnimationFrame(follow)
     }
-    function hide() { node.classList.remove('visible'); initialized = false }
-    document.addEventListener('pointermove', move, { passive: true })
+
+    window.addEventListener('pointermove', move, { passive: true })
     document.documentElement.addEventListener('pointerleave', hide)
     window.addEventListener('blur', hide)
+    media.addEventListener('change', hide)
     return () => {
-      cancelAnimationFrame(frame)
-      document.removeEventListener('pointermove', move)
+      hide()
+      window.removeEventListener('pointermove', move)
       document.documentElement.removeEventListener('pointerleave', hide)
       window.removeEventListener('blur', hide)
+      media.removeEventListener('change', hide)
     }
   }, [])
-  return <div className="orbit-cursor" aria-hidden="true" ref={ring}><i /></div>
-}
 
+  return <div className="ufo-cursor" aria-hidden="true" ref={ufo}><Saucer size={21} /></div>
+}

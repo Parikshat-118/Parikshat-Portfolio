@@ -1,6 +1,7 @@
 const destinations=[
+ ['Research','/research/', /research|publications?|papers?|manuscripts?|researchgate|collision avoidance|vehicular/i],
  ['Projects','/projects/', /project|repositories|archive|work sample|built|featured|best work/i],
- ['Résumé','/resume/', /r[eé]sum[eé]|\bcv\b|experience|internship|education|skills|research|qualification|degree|college|languages|tech stack|intern\b/i],
+ ['Resume','/resume/', /r[eé]sum[eé]|\bcv\b|experience|internship|education|skills|qualification|degree|college|languages|tech stack|intern\b/i],
  ['Contact','/contact/', /contact|reach|email|hire|connect|linkedin/i],
  ['About','/about/', /about|who is|who are|background|yourself/i],
  ['Home','/', /home|start page|homepage/i]
@@ -24,12 +25,18 @@ export function guideReply(messages,data){
  const dest=destinations.find(d=>d[2].test(q))
  if(dest){
    const [name,path]=dest
+   const navigate = /^(?:please )?(?:go to|take me to|navigate to|open|visit)\b/i.test(q)?path:null
+   if(name==='Research'){
+     const paper=data.research
+     const text=paper.title+' was published in '+paper.journal+' in '+paper.date+'. '+paper.submissions
+     return {text,links:[link('Research','/research/'),link('ResearchGate',paper.url)],navigate}
+   }
    const section=/skills|technolog|stack|languages/i.test(q)?'Skills':/educat|college|degree/i.test(q)?'Education':/experience|intern/i.test(q)?'Experience':null
    const detail=section?data.resume.sections.find(s=>s.title===section)?.lines.join(' '):null
-   const answers={Projects:'Start with SHRUTI for signal processing, PRAMANA for model assurance, ElectroMentor for applied AI, or This Was a Bad Idea for game development. The directory includes '+data.catalog.repositories.length+' public repositories.',Résumé:'Read Parikshat’s experience, projects, education, and skills on the résumé page. You can also download the original Word document.',Contact:'Email Parikshat at parikshatsingh18@gmail.com. The contact page also links to GitHub and LinkedIn.',About:'Parikshat studies computer science at Bharati Vidyapeeth’s College of Engineering in New Delhi. His work spans applied AI, full-stack development, and signal processing.',Home:'The home page features Parikshat’s four selected projects and coding activity.'}
-   return {text:detail||answers[name],links:[link('Open '+name,path)],navigate:/^(?:please )?(?:go to|take me to|navigate to|open|visit)\b/i.test(q)?path:null}
+   const answers={Projects:'Start with SHRUTI for signal processing, PRAMANA for model assurance, ElectroMentor for applied AI, or This Was a Bad Idea for game development. The directory includes '+data.catalog.repositories.length+' public repositories.',Resume:'Read Parikshat’s experience, projects, education, and skills on the resume page. You can also download the original Word document.',Contact:'Email Parikshat at parikshatsingh18@gmail.com. The contact page also links to GitHub and LinkedIn.',About:'Parikshat studies computer science at Bharati Vidyapeeth’s College of Engineering in New Delhi. His work spans applied AI, full-stack development, and signal processing.',Home:'The home page features Parikshat’s four selected projects and coding activity.'}
+   return {text:detail||answers[name],links:[link('Open '+name,path)],navigate}
  }
- return {text:'I can help you find a project, explain Parikshat’s experience, or take you to a page. Try “What is SHRUTI?”, “Show his skills”, or “Take me to Contact”.',links:[link('Projects','/projects/'),link('Résumé','/resume/'),link('Contact','/contact/')]}
+ return {text:'I can help you find a project, explain Parikshat’s experience, or take you to a page. Try “What is SHRUTI?”, “Show his skills”, or “Take me to Contact”.',links:[link('Projects','/projects/'),link('Resume','/resume/'),link('Contact','/contact/')]}
 }
 export async function answer(messages,data,env){
  const local=guideReply(messages,data)

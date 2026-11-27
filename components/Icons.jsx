@@ -21,3 +21,11 @@ export function Icon({ name, size = 18 }) {
     {name === 'play' ? <path d="m7 4 12 8-12 8z" /> : <path d={paths[name]} />}
   </svg>
 }
+
+export function Saucer({ size = 24 }) {
+  return <svg width={size} height={size} viewBox="0 0 26 26" fill="none" aria-hidden="true">
+    <path d="M9 11.6c0-2.8 1.8-5.1 4-5.1s4 2.3 4 5.1" fill="#f9e6d4" stroke="#ff8b56" strokeWidth="1.35" />
+    <path d="M2.5 13.9c0-2.1 4.8-3.8 10.5-3.8s10.5 1.7 10.5 3.8c0 2.2-4.8 4.3-10.5 4.3S2.5 16.1 2.5 13.9Z" fill="#181321" stroke="#ff986c" strokeWidth="1.5" />
+    <path d="M7.5 14.2h.1m5.4.7h.1m5.4-.7h.1" stroke="#fff1dc" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+}

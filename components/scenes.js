@@ -1,37 +1,35 @@
 export const introDuration = 4700
-export const scenes = [
-  { name: 'Cosmic Cliffs', image: 'cosmic-cliffs.webp', kind: 'Carina Nebula' },
-  { name: 'Cosmic Reef', image: 'cosmic-reef.webp', kind: 'Large Magellanic Cloud' },
-  { name: 'Pillars of Creation', image: 'pillars.webp', kind: 'Eagle Nebula' },
-  { name: 'Lunar surface', image: 'arrival.webp', kind: 'Surface EVA' },
-  { name: 'Earthrise', image: 'orbit.webp', kind: 'Lunar orbit' },
-  { name: 'Rover traverse', image: 'traverse.webp', kind: 'Surface traverse' },
-]
+export const homePhotos = ['cosmic-cliffs.webp', 'arrival.webp']
+export const sectionPhotos = {
+  projects: 'cosmic-reef.webp',
+  about: 'traverse.webp',
+  research: 'pillars.webp',
+  resume: 'tarantula.webp',
+  contact: 'orbit.webp',
+}
+export const photoUrl = name => '/media/' + name
 
-// Pick and request the photograph before the first paint, including on deep links.
+// The loader and no-JavaScript fallback use the route photograph.
 export const bootScript = `(() => {
   const root = document.documentElement;
-  const images = ${JSON.stringify(scenes.map(scene => '/media/' + scene.image))};
-  let previous = -1;
-  try { const saved = sessionStorage.getItem('lunar-scene'); if (saved !== null) previous = Number(saved); } catch {}
-  const valid = Number.isInteger(previous) && previous >= 0 && previous < images.length;
-  const internal = valid && document.referrer.startsWith(location.origin + '/') && performance.getEntriesByType('navigation')[0]?.type !== 'reload';
-  const choices = [0, 1, 2].filter(index => index !== previous);
-  const index = internal ? previous : choices[Math.floor(Math.random() * choices.length)];
-  root.dataset.scene = index;
-  root.style.setProperty('--sky-photo', 'url("' + images[index] + '")');
+  const homePhotos = ${JSON.stringify(homePhotos)};
+  const sectionPhotos = ${JSON.stringify(sectionPhotos)};
+  const navigation = performance.getEntriesByType('navigation')[0]?.type;
+  const internal = document.referrer.startsWith(location.origin + '/') && navigation !== 'reload';
+  let previous;
+  try { previous = sessionStorage.getItem('lunar-home-photo'); } catch {}
+  const choices = homePhotos.filter(photo => photo !== previous);
+  const home = internal && homePhotos.includes(previous) ? previous : choices[Math.floor(Math.random() * choices.length)];
+  const route = location.pathname.split('/')[1];
+  const photo = Object.hasOwn(sectionPhotos, route) ? sectionPhotos[route] : home;
+  root.dataset.homePhoto = home;
+  root.style.setProperty('--sky-photo', 'url("/media/' + photo + '")');
   const preload = document.createElement('link');
-  preload.rel = 'preload'; preload.as = 'image'; preload.href = images[index]; document.head.appendChild(preload);
-  try { sessionStorage.setItem('lunar-scene', String(index)); } catch {}
+  preload.rel = 'preload'; preload.as = 'image'; preload.href = '/media/' + photo; document.head.appendChild(preload);
+  try { sessionStorage.setItem('lunar-home-photo', home); } catch {}
   if (!internal) {
     window.lunarIntroUntil = performance.now() + ${introDuration};
     root.dataset.entryLoading = 'true';
     setTimeout(() => delete root.dataset.entryLoading, ${introDuration});
   }
 })();`
-
-export function selectScene(index) {
-  document.documentElement.dataset.scene = String(index)
-  document.documentElement.style.setProperty('--sky-photo', 'url("/media/' + scenes[index].image + '")')
-  try { sessionStorage.setItem('lunar-scene', String(index)) } catch {}
-}

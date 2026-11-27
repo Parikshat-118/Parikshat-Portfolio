@@ -5,7 +5,9 @@ export default {async fetch(request,env){
  if(url.pathname==='/api/chat'||url.pathname==='/api/chat/')return chat(request,env,data)
  if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
  const pathname=url.pathname
- const key=[pathname,pathname.replace(/\/$/,'')+'/index.html'].find(k=>Object.hasOwn(files,k))||'/404.html'
+ // Next's router flattens exported segment filenames in its prefetch URLs.
+ const segment=pathname.replace(/(\/__next\.[^/.]+)\.(__PAGE__\.txt)$/,'$1/$2')
+ const key=[pathname,segment,pathname.replace(/\/$/,'')+'/index.html'].find(k=>Object.hasOwn(files,k))||'/404.html'
  const type=types[key.split('.').pop()]||'application/octet-stream'
  const headers={'Content-Type':type,'Cache-Control':key.startsWith('/_next/static/')?'public, max-age=31536000, immutable':'no-cache'}
  if(key.endsWith('.docx'))headers['Content-Disposition']='attachment; filename="Parikshat-Singh-Resume.docx"'

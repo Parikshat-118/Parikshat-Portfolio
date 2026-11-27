@@ -1,5 +1,6 @@
 import './globals.css'
 import './revision.css'
+import './interactions.css'
 import Shell from '../components/Shell'
 import {bootScript} from '../components/scenes'
 

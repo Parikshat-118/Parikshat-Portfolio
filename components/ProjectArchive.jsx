@@ -1,16 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import { github, projects } from './projects'
+import Link from 'next/link'
+import { projects } from './projects'
 import Dialog from './Dialog'
 import { Icon } from './Icons'
 
 export default function ProjectArchive() {
   const [selected, setSelected] = useState(null)
-  return <section className="archive content-section" id="projects" tabIndex="-1" aria-labelledby="archive-heading">
+  return <section className="archive content-section" id="projects" data-photo-section="projects" tabIndex="-1" aria-labelledby="archive-heading">
     <div className="section-head">
-      <div><p className="section-kicker"><i /> PROJECT ARCHIVE</p><h2 id="archive-heading">Selected work<span>.</span></h2></div>
-      <a className="text-link" href="/projects/">All projects <Icon name="upRight" size={15} /></a>
+      <h2 id="archive-heading">Projects</h2>
+      <Link className="text-link" href="/projects/">All projects <Icon name="upRight" size={15} /></Link>
     </div>
     <div className="project-grid">{projects.map((project, index) =>
       <button className="project-card" key={project.title} onClick={() => setSelected(project)} aria-label={'View ' + project.title + ' project'}>
