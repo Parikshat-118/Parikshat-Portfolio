@@ -2,7 +2,12 @@
 const types={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',txt:'text/plain',json:'application/json',jpg:'image/jpeg',webp:'image/webp',svg:'image/svg+xml',woff2:'font/woff2',ttf:'font/ttf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}
 export default {async fetch(request,env){
  const url=new URL(request.url)
- if(url.pathname==='/api/chat'||url.pathname==='/api/chat/')return chat(request,env,data)
+ const readActivity=()=>loadActivity(data.catalog,env)
+ if(url.pathname==='/api/activity'||url.pathname==='/api/activity/'){
+   if(request.method!=='GET')return Response.json({error:'Use GET.'},{status:405,headers:{Allow:'GET'}})
+   return Response.json(await readActivity(),{headers:{'Cache-Control':'no-store'}})
+ }
+ if(url.pathname==='/api/chat'||url.pathname==='/api/chat/')return chat(request,env,data,readActivity)
  if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405})
  const pathname=url.pathname
  // Next's router flattens exported segment filenames in its prefetch URLs.

@@ -112,6 +112,7 @@
 .resume-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 32px }
 .research-section .section-head { margin-bottom: 24px }
 .research-section .section-head .page-title { margin-bottom: 0 }
+.research-profiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 23px }
 .paper-card {
   max-width: 890px;
   padding: clamp(20px, 3vw, 38px);
@@ -150,7 +151,10 @@
 }
 .contact-form textarea { resize: vertical }
 .contact-submit { display: grid; justify-items: start; gap: 7px }
-.contact-submit small { color: #c7c5c6; line-height: 1.5 }
+.contact-submit p { font-size: 13px; line-height: 1.5 }
+.contact-submit button:disabled { opacity: .72; cursor: wait }
+.contact-success { color: #9ee3b0 }
+.contact-error { color: #ffb8a8 }
 
 @media(max-width: 900px) and (min-width: 681px) {
   .topbar { grid-template-columns: 1fr auto }

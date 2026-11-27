@@ -10,6 +10,10 @@ export default function Research({ isHome = false }) {
         <Title className="page-title" id="research-heading">Research</Title>
         {isHome && <Link className="text-link" href="/research/">Research page <Icon name="upRight" size={16} /></Link>}
       </div>
+      <div className="research-profiles" aria-label="Research profiles">
+        <a className="secondary" href={paper.profiles.orcid} target="_blank" rel="noreferrer">ORCID <Icon name="upRight" size={14} /></a>
+        <a className="secondary" href={paper.profiles.researchGate} target="_blank" rel="noreferrer">ResearchGate profile <Icon name="upRight" size={14} /></a>
+      </div>
       <article id="publication" className="paper-card">
         <p className="micro accent">Published · {paper.date}</p>
         <h3>{paper.title}</h3>
