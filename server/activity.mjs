@@ -51,8 +51,15 @@ export async function loadActivity(catalog, env = {}) {
       return result.incomplete_results ? undefined : result.total_count
     }),
     activityMetric('publicRepos', { value: repositories.length, checkedAt }, async () => {
-      const result = await activityJSON('https://api.github.com/users/' + githubName, { headers })
-      return result.public_repos
+      try {
+        const result = await activityJSON('https://api.github.com/users/' + githubName, { headers })
+        if (Number.isSafeInteger(result.public_repos)) return result.public_repos
+      } catch {
+        // GitHub applies separate limits to profile and search requests.
+      }
+      const query = new URLSearchParams({ q: 'user:' + githubName + ' is:public fork:true', per_page: '1' })
+      const result = await activityJSON('https://api.github.com/search/repositories?' + query, { headers })
+      return result.incomplete_results ? undefined : result.total_count
     }),
   ])
 
