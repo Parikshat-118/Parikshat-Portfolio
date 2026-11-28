@@ -10,7 +10,7 @@ export default function About({ isHome = false }) {
       </figure>
       <div className="about-copy">
         <Title className="page-title" id="about-heading">About</Title>
-        <p>I’m Parikshat, a computer science student at Bharati Vidyapeeth’s College of Engineering in New Delhi. I like projects where I can take something apart to understand it, then build a way for someone else to explore it.</p>
+        <p>I’m Parikshat, a third-year computer science student in semester 5 at Bharati Vidyapeeth’s College of Engineering in New Delhi. I like projects where I can take something apart to understand it, then build a way for someone else to explore it.</p>
         <p>That’s taken me from digital-electronics study tools to signal processing and co-op games. Away from the keyboard, I shoot landscapes, edit video, and play volleyball.</p>
         <div className="crew-details">
           <div><span className="micro">BASED IN</span><strong>New Delhi, India</strong></div>

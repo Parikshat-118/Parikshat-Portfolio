@@ -2,10 +2,31 @@
   "checkedAt": "2026-11-27T12:49:08+05:30",
   "repositories": [
     {
+      "name": "PRAMANA",
+      "description": "Team hackathon project exploring model assurance and supplier traceability. Follow two recorded cases through an interactive assessment console.",
+      "repo": "https://github.com/Parikshat-118/PRAMANA",
+      "demo": "https://pramana-f0eb7.web.app/",
+      "language": "TypeScript"
+    },
+    {
+      "name": "SHRUTI",
+      "description": "Signal-processing project with a browser walkthrough of two recorded missions, Python foundation modules, and architecture documentation.",
+      "repo": "https://github.com/Parikshat-118/SHRUTI",
+      "demo": "https://shruti-55e53.web.app/#/",
+      "language": "Python"
+    },
+    {
       "name": "AGENTIC-AI-CHATBOT-FOR-DLCD",
       "description": "Study digital electronics with course PDFs, document-specific Q&A, and practice quizzes. Built with Next.js, FastAPI, Chroma, and Groq.",
       "repo": "https://github.com/Parikshat-118/AGENTIC-AI-CHATBOT-FOR-DLCD",
       "demo": "https://electromentor.vercel.app/",
+      "language": "JavaScript"
+    },
+    {
+      "name": "GAME-DEV-THIS-WAS-A-BAD-IDEA-",
+      "description": "Two-player browser platformer where one player navigates a facility and the other controls its systems. Play together on one keyboard.",
+      "repo": "https://github.com/Parikshat-118/GAME-DEV-THIS-WAS-A-BAD-IDEA-",
+      "demo": "https://laddi18.itch.io/it-was-a-bad-idea",
       "language": "JavaScript"
     },
     {
@@ -16,31 +37,17 @@
       "language": "Python"
     },
     {
-      "name": "CBYTES-BACKEND",
-      "description": "Express and MongoDB API for storing course enquiries submitted through the CBytes contact form.",
-      "repo": "https://github.com/Parikshat-118/CBYTES-BACKEND",
-      "demo": null,
+      "name": "RGB-Image-Processing",
+      "description": "React and Flask image editor for brightness, contrast, and RGB channel operations, with PNG export.",
+      "repo": "https://github.com/Parikshat-118/RGB-Image-Processing",
+      "demo": "https://rgb-image-processing.vercel.app/",
       "language": "JavaScript"
     },
     {
-      "name": "CBYTES-FRONTEND",
-      "description": "Static course website for CBytes Tech Solutions with downloadable curricula, free-trial information, and a contact form.",
-      "repo": "https://github.com/Parikshat-118/CBYTES-FRONTEND",
-      "demo": null,
-      "language": "HTML"
-    },
-    {
-      "name": "EduMinerva",
-      "description": "Interactive learning and events website built as a frontend assignment, with searchable events, quizzes, learner cards, and Playwright tests.",
-      "repo": "https://github.com/Parikshat-118/EduMinerva",
-      "demo": "https://eduminerva-ivory.vercel.app/",
-      "language": "HTML"
-    },
-    {
-      "name": "GAME-DEV-THIS-WAS-A-BAD-IDEA-",
-      "description": "Two-player browser platformer where one player navigates a facility and the other controls its systems. Play together on one keyboard.",
-      "repo": "https://github.com/Parikshat-118/GAME-DEV-THIS-WAS-A-BAD-IDEA-",
-      "demo": "https://laddi18.itch.io/it-was-a-bad-idea",
+      "name": "WEATHER-INTEL",
+      "description": "Upload a weather CSV to explore temperature trends, location comparisons, correlations, and outliers in a React and Flask dashboard.",
+      "repo": "https://github.com/Parikshat-118/WEATHER-INTEL",
+      "demo": "https://weather-intel-analyst.vercel.app/",
       "language": "JavaScript"
     },
     {
@@ -51,11 +58,11 @@
       "language": "Python"
     },
     {
-      "name": "Parikshat-118",
-      "description": "GitHub profile README introducing my interests, team research, selected projects, and professional links.",
-      "repo": "https://github.com/Parikshat-118/Parikshat-118",
-      "demo": null,
-      "language": "Markdown"
+      "name": "EduMinerva",
+      "description": "Interactive learning and events website built as a frontend assignment, with searchable events, quizzes, learner cards, and Playwright tests.",
+      "repo": "https://github.com/Parikshat-118/EduMinerva",
+      "demo": "https://eduminerva-ivory.vercel.app/",
+      "language": "HTML"
     },
     {
       "name": "Parikshat-Portfolio",
@@ -72,17 +79,17 @@
       "language": "TypeScript"
     },
     {
-      "name": "PRAMANA",
-      "description": "Team hackathon project exploring model assurance and supplier traceability. Follow two recorded cases through an interactive assessment console.",
-      "repo": "https://github.com/Parikshat-118/PRAMANA",
-      "demo": "https://pramana-f0eb7.web.app/",
-      "language": "TypeScript"
+      "name": "CBYTES-FRONTEND",
+      "description": "Static course website for CBytes Tech Solutions with downloadable curricula, free-trial information, and a contact form.",
+      "repo": "https://github.com/Parikshat-118/CBYTES-FRONTEND",
+      "demo": null,
+      "language": "HTML"
     },
     {
-      "name": "RGB-Image-Processing",
-      "description": "React and Flask image editor for brightness, contrast, and RGB channel operations, with PNG export.",
-      "repo": "https://github.com/Parikshat-118/RGB-Image-Processing",
-      "demo": "https://rgb-image-processing.vercel.app/",
+      "name": "CBYTES-BACKEND",
+      "description": "Express and MongoDB API for storing course enquiries submitted through the CBytes contact form.",
+      "repo": "https://github.com/Parikshat-118/CBYTES-BACKEND",
+      "demo": null,
       "language": "JavaScript"
     },
     {
@@ -93,13 +100,6 @@
       "language": "Jupyter Notebook"
     },
     {
-      "name": "SHRUTI",
-      "description": "Signal-processing project with a browser walkthrough of two recorded missions, Python foundation modules, and architecture documentation.",
-      "repo": "https://github.com/Parikshat-118/SHRUTI",
-      "demo": "https://shruti-55e53.web.app/#/",
-      "language": "Python"
-    },
-    {
       "name": "TICTACTOE-GAME",
       "description": "A two-player C++ console game with turn validation, win and draw detection, and replay support.",
       "repo": "https://github.com/Parikshat-118/TICTACTOE-GAME",
@@ -107,11 +107,11 @@
       "language": "C++"
     },
     {
-      "name": "WEATHER-INTEL",
-      "description": "Upload a weather CSV to explore temperature trends, location comparisons, correlations, and outliers in a React and Flask dashboard.",
-      "repo": "https://github.com/Parikshat-118/WEATHER-INTEL",
-      "demo": "https://weather-intel-analyst.vercel.app/",
-      "language": "JavaScript"
+      "name": "Parikshat-118",
+      "description": "GitHub profile README introducing my interests, team research, selected projects, and professional links.",
+      "repo": "https://github.com/Parikshat-118/Parikshat-118",
+      "demo": null,
+      "language": "Markdown"
     }
   ],
   "stats": {

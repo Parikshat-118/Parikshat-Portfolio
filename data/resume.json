@@ -1,68 +1,71 @@
 {
   "name": "PARIKSHAT SINGH",
-  "tagline": "Computer Science Student | Machine Learning & AI | C++ & Python",
+  "tagline": "B.Tech CSE Student (3rd Year) | AI/ML Researcher | Deep Learning | Generative AI | RAG",
   "sections": [
-    {
-      "title": "Contact",
-      "lines": [
-        "+91 8800817870 | New Delhi, India | parikshatsingh18@gmail.com | Portfolio (https://parikshat.vercel.app/) | LinkedIn (https://www.linkedin.com/in/parikshat-singh-5126b7325/) | GitHub (https://github.com/Parikshat-118)"
-      ]
-    },
     {
       "title": "Professional Summary",
       "lines": [
-        "2nd-year CS student with active AI/ML research at DRDO's SSPL Lab and international academic collaborations. Built production-grade RAG systems; contributing to a deep learning project with Kennesaw University, USA. Proficient in Python, NumPy, Pandas, scikit-learn; strong in linear algebra, probability, and statistics."
+        "Third-year B.Tech Computer Science and Engineering student in semester 5 specializing in Artificial Intelligence and Machine Learning, with research internship experience at DRDO's Solid State Physics Laboratory (SSPL) and international academic research collaborations. Experienced in Machine Learning, Deep Learning, Generative AI, Retrieval-Augmented Generation (RAG), and multi-agent AI systems. Proficient in Python, C++, and ML frameworks, with a strong foundation in Data Structures and Algorithms, Linear Algebra, Probability, and Statistics. Actively involved in AI research, research paper development, and building intelligent software solutions."
       ]
     },
     {
       "title": "Experience",
       "lines": [
-        "Research Intern – AI/ML | DRDO, Solid State Physics Laboratory, New Delhi June 2026 – August 2026",
-        "Developed an AI-powered news intelligence platform with real-time news aggregation, AI-generated summaries, article explanations, and personalized Telegram alerts.",
-        "Engineered scalable backend services using Python, MySQL, Redis, asynchronous programming, and LLM APIs, enabling automated content processing and intelligent news delivery."
+        "Research Intern, AI/ML | DRDO SSPL, New Delhi | Jun 2026 - Aug 2026",
+        "Built an AI-powered news intelligence platform for real-time news aggregation, article summaries, explanations, and personalized Telegram alerts.",
+        "Developed asynchronous Python backend services using MySQL, Redis, and LLM APIs to automate news processing and delivery."
       ]
     },
     {
       "title": "Skills",
       "lines": [
-        "Languages: Python, C, C++, Java",
-        "ML & AI: Machine Learning, Deep Learning, RAG, scikit-learn, TensorFlow, PyTorch, TorchScript, model quantization, pruning",
-        "Data & Math: NumPy, Pandas, Statistics, Probability, Linear Algebra, Matplotlib",
-        "Web & Tools: Flask, FastAPI, Next.js, ChromaDB, Git, GitHub",
-        "Systems & Security: Docker, Firebase/Firestore, Ed25519, hash-chained ledgers",
-        "Core CS: Data Structures & Algorithms, OOP, Problem Solving"
+        "Programming: Python, C, C++, Java | Core CS: DSA, OOP, Operating Systems, DBMS | Developer Tools: Git, GitHub",
+        "AI/ML: Machine Learning, Deep Learning, Generative AI, NLP | Mathematics: Linear Algebra, Probability, Statistics",
+        "LLM Development: RAG, LangChain, Multi-Agent Systems, Semantic Search, Prompt Engineering, Google Gemini API",
+        "ML Libraries: NumPy, Pandas, scikit-learn, TensorFlow, PyTorch, Matplotlib | Backend: Flask, FastAPI, REST APIs",
+        "Frontend: HTML, CSS, JavaScript, React.js, Next.js | Vector Databases: ChromaDB, FAISS",
+        "Databases: MySQL, Redis, Firestore | Systems & Security: Docker, Ed25519"
       ]
     },
     {
       "title": "Projects",
       "lines": [
-        "PRAMANA | Behavioural Integrity Assurance for CV Models",
+        "PRAMANA | Behavioural Integrity Assurance for Computer Vision Models",
         "Python, PyTorch, FastAPI, Firestore, Docker, Ed25519",
-        "Built a FastAPI service to assess uploaded ResNet-18 models against a fitted 64-model baseline across FP32, INT8, pruned, and TorchScript variants.",
-        "Signed assessment verdicts with Ed25519 and recorded results in a hash-chained Firestore ledger.",
-        "ElectroMentor – Multi-Agent Corrective RAG AI Tutoring System Collab: Republic Polytechnic, Singapore Python, FastAPI, Next.js, ChromaDB, Google Gemini API",
-        "Designed a multi-agent Corrective RAG pipeline using NLP, vector embeddings (ChromaDB), and document-grounded retrieval to answer domain queries from academic PDFs; significantly reduced hallucination rate via citation-grounded responses.",
-        "Implemented supervised evaluation loops, automatic MCQ generation, and adaptive tutoring; pipeline covers text extraction, chunking, embedding generation, and semantic search. Research paper submitted (co-author).",
-        "RGB Image Processing / Photo Editor – Full-Stack Web App",
+        "Developed a FastAPI model evaluation service comparing uploaded ResNet-18 models with a 64-model baseline across four variants: FP32, INT8, pruned, and TorchScript.",
+        "Signed assessment verdicts with Ed25519 and stored results in a hash-chained Firestore ledger.",
+        "ElectroMentor | Multi-Agent Corrective RAG Tutoring System | Collaboration: Republic Polytechnic, Singapore",
+        "Technologies: Python, FastAPI, Next.js, ChromaDB, Google Gemini API",
+        "Designed a multi-agent Corrective RAG pipeline using NLP, ChromaDB vector embeddings, and document-grounded retrieval to answer questions from academic PDFs with citations.",
+        "Built supervised evaluation loops, MCQ generation, and adaptive tutoring across PDF text extraction, chunking, embeddings, and semantic search.",
+        "RGB Image Processing / Photo Editor - Full-Stack Web App",
         "Python (Flask), React.js, NumPy, Pillow, Axios, Framer Motion, Three.js",
-        "Built full-stack image editor: React.js frontend (drag-and-drop, component architecture, Framer Motion UI, Three.js particle background) with Flask REST backend; Base64 pipeline eliminates temp file storage.",
-        "Implemented NumPy pixel-level algorithms: brightness/contrast (int16 overflow prevention), per-channel RGB modification, channel swap (false-color), and inversion; Lodash debounce + useRef lock prevents concurrent API conflicts."
+        "Built a full-stack image editor with a React.js frontend and Flask REST API; a Base64 pipeline avoids temporary-file storage.",
+        "Implemented NumPy pixel-level operations (brightness, contrast with int16 overflow protection, RGB channels, channel swap, inversion); added debounce and request locking to prevent concurrent API conflicts."
       ]
     },
     {
-      "title": "Achievements & Research",
+      "title": "Research & Publications",
       "lines": [
-        "Contributing to an AI & Deep Learning research project with Kennesaw University, USA — focused on advanced ML model development.",
-        "Co-author of research paper on ElectroMentor (Multi-Agent Corrective RAG tutoring system) — submitted for review at college level.",
-        "Internal Hackathon Winner – Smart India Hackathon 2025 (College Level); multiple competitive coding event wins.",
-        "Certified in C and C++. Active on LeetCode — consistent DSA practice across arrays, trees, DP, and graphs."
+        "Contributing to AI and deep learning research with Kennesaw State University (USA) on ML model development.",
+        "Published (July 2026) | State of the Art and Future Directions of Deep Learning Driven Collision Avoidance Mechanisms in Vehicular Ad Hoc Networks. Journal of Multi Disciplinary Engineering Technologies, 19(2), 100–114.",
+        "Submitted for college-level review | ElectroMentor Corrective RAG paper (co-author)."
+      ]
+    },
+    {
+      "title": "Achievements & Leadership",
+      "lines": [
+        "Two-time internal Smart India Hackathon winner (2025, 2026); multiple competitive coding wins.",
+        "Creative Lead, non-technical society; Video Editing Head, technical society.",
+        "Certified in C and C++; active on LeetCode (arrays, trees, dynamic programming, graphs)."
       ]
     },
     {
       "title": "Education",
       "lines": [
-        "B.Tech Computer Science – Bharati Vidyapeeth's College of Engineering 2024 – 2028 (Expected) Current CGPA: 8.89 / 10",
-        "Senior Secondary (Class XII – Science) – St. Colombo Public School 2024",
+        "Bachelor of Technology (B.Tech) – Computer Science and Engineering | 2024 – 2028 (Expected)",
+        "Bharati Vidyapeeth’s College of Engineering, New Delhi | 3rd Year (5th Semester) | CGPA: 8.89/10",
+        "Senior Secondary (Class XII - Science) - St. Colombo Public School | 2024",
         "Percentage: 84.4%"
       ]
     }

@@ -2,7 +2,7 @@ import './globals.css'
 import './revision.css'
 import './interactions.css'
 import Shell from '../components/Shell'
-import { bootScript } from '../components/scenes'
+import { bootScript, homePhotos, photoUrl } from '../components/scenes'
 
 const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
 
@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: {
     title: 'Parikshat Singh — Lunarfolio',
     description: 'A lunar field guide to my work in software, AI, and game development.',
-    images: [{ url: '/media/arrival.webp', alt: 'An astronaut on the lunar surface looking toward Earth' }],
+    images: [{ url: photoUrl(homePhotos[0]), alt: 'Golden columns of gas and dust in Webb’s near-infrared portrait of the Pillars of Creation' }],
   },
 }
 
@@ -23,12 +23,12 @@ export const viewport = { themeColor: '#0b0c0c' }
 
 export default function Layout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <link rel="preload" as="font" href="/fonts/barlow-condensed-bold.woff2" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body><Shell>{children}</Shell></body>
+      <body id="top"><Shell>{children}</Shell></body>
     </html>
   )
 }

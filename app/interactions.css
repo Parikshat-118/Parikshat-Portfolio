@@ -1,6 +1,10 @@
 /* Fixed photo layers remain mounted while the next image fades in. */
 .sky-backdrop {
-  background-image: var(--sky-photo, url('/media/cosmic-cliffs.webp'));
+  background-color: #070811;
+  background-image: none;
+}
+.sky-backdrop:not([data-photo]) {
+  background-image: var(--sky-photo, url('/media/pillars-hero.webp'));
 }
 .sky-layer {
   position: absolute;
@@ -13,6 +17,12 @@
   transition: opacity .9s ease;
 }
 .sky-layer-visible { opacity: 1 }
+.sky-layer[data-name="pillars-hero.webp"] {
+  left: auto;
+  width: 66%;
+  object-position: center 19%;
+  mask-image: linear-gradient(90deg, transparent, #000 38%);
+}
 .sky-backdrop::after {
   content: '';
   position: absolute;
@@ -163,6 +173,14 @@
 @media(max-width: 680px) {
   .hero-scroll { bottom: 26px }
   .sky-layer { object-position: 62% center }
+  .sky-layer[data-name="pillars-hero.webp"] {
+    width: 100%;
+    object-position: 58% 26%;
+    mask-image: none;
+  }
+  .sky-backdrop[data-photo="pillars-hero.webp"]::after {
+    background: linear-gradient(0deg, #070810f2, #070810a8 40%, transparent 82%);
+  }
   .guide-launcher, .guide-dialog { right: max(14px, env(safe-area-inset-right)) }
   .guide-launcher { bottom: max(15px, env(safe-area-inset-bottom)) }
   .guide-dialog {

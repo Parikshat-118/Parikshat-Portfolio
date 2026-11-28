@@ -1,6 +1,6 @@
 export const introDuration = 3400
 export const nightSkyPhoto = '/media/night-sky.webp'
-export const homePhotos = ['cosmic-cliffs.webp', 'arrival.webp']
+export const homePhotos = ['pillars-hero.webp', 'cosmic-cliffs.webp']
 export const sectionPhotos = {
   projects: 'cosmic-reef.webp',
   about: 'traverse.webp',
@@ -20,7 +20,9 @@ export const bootScript = `(() => {
   let previous;
   try { previous = sessionStorage.getItem('lunar-home-photo'); } catch {}
   const choices = homePhotos.filter(photo => photo !== previous);
-  const home = internal && homePhotos.includes(previous) ? previous : choices[Math.floor(Math.random() * choices.length)];
+  const home = !homePhotos.includes(previous)
+    ? homePhotos[0]
+    : internal ? previous : choices[Math.floor(Math.random() * choices.length)];
   const route = location.pathname.split('/')[1];
   const photo = Object.hasOwn(sectionPhotos, route) ? sectionPhotos[route] : home;
   root.dataset.homePhoto = home;

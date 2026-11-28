@@ -11,14 +11,18 @@ import SpaceFact from './SpaceFact'
 import Footer from './Footer'
 import Cursor from './Cursor'
 
+const homeHref = '/#top'
 const nav = [
-  ['Home', '/'], ['Projects', '/projects/'], ['About', '/about/'],
+  ['Home', homeHref], ['Projects', '/projects/'], ['About', '/about/'],
   ['Research', '/research/'], ['Resume', '/resume/'], ['Contact', '/contact/'],
 ]
 
 export default function Shell({ children }) {
   const page = usePathname()?.split('/')[1] || ''
-  const index = nav.findIndex(([, href]) => href.split('/')[1] === page)
+  const currentHref = page ? '/' + page + '/' : homeHref
+  const index = nav.findIndex(([, href]) => href === currentHref)
+  const HomeLink = page ? Link : 'a'
+  const topHref = page ? homeHref : '#top'
   const [entry, setEntry] = useState(false)
   const [guide, setGuide] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -67,10 +71,14 @@ export default function Shell({ children }) {
   return <>
     <Sky page={page} />
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <header className="topbar" id="top">
-      <Link className="brand" href="/" onClick={() => setMenu(false)}><OrbitMark /><span>LUNARFOLIO</span></Link>
+    <header className="topbar">
+      <HomeLink className="brand" href={topHref} onClick={() => setMenu(false)}><OrbitMark /><span>LUNARFOLIO</span></HomeLink>
       <nav className={'main-nav' + (menu ? ' open' : '')} aria-label="Main navigation" id="main-nav" onKeyDown={event => { if (event.key === 'Escape') setMenu(false) }}>
-        {nav.map(([name, href], i) => <Link key={href} href={href} aria-current={index === i ? 'page' : undefined} onClick={() => setMenu(false)}>{name}</Link>)}
+        {nav.map(([name, href], i) => {
+          const NavLink = href === homeHref ? HomeLink : Link
+          return <NavLink key={href} href={href === homeHref ? topHref : href} aria-current={index === i ? 'page' : undefined}
+            onClick={() => setMenu(false)}>{name}</NavLink>
+        })}
       </nav>
       <div className="header-controls">
         <button className="square menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-controls="main-nav" aria-expanded={menu} onClick={() => setMenu(!menu)}>

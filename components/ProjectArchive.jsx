@@ -2,9 +2,14 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import catalog from '../data/catalog.json'
 import { projects } from './projects'
 import Dialog from './Dialog'
 import { Icon } from './Icons'
+
+const homepageProjects = catalog.repositories.flatMap(({ repo }) =>
+  projects.filter(project => project.repo === repo)
+)
 
 export default function ProjectArchive() {
   const [selected, setSelected] = useState(null)
@@ -13,7 +18,7 @@ export default function ProjectArchive() {
       <h2 id="archive-heading">Projects</h2>
       <Link className="text-link" href="/projects/">All projects <Icon name="upRight" size={15} /></Link>
     </div>
-    <div className="project-grid">{projects.map((project, index) =>
+    <div className="project-grid">{homepageProjects.map((project, index) =>
       <button className="project-card" key={project.title} onClick={() => setSelected(project)} aria-label={'View ' + project.title + ' project'}>
         <div className={'project-visual project-' + index}><img src={'/media/' + project.image} loading="lazy" alt={project.alt} /><span className="visual-corner" /></div>
         <div className="project-info">
