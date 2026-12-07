@@ -1,9 +1,9 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const trackUrl = '/media/deep-space.mp3'
-const volume = 0.09
+const volume = 0.12
 const fadeIn = 2.4
 const fadeOut = 1.1
 // The MP3 includes a half second of wrapped audio at both ends for the encoder.
@@ -16,7 +16,7 @@ function createPlayer() {
   const gain = context.createGain()
   gain.gain.value = 0
   gain.connect(context.destination)
-  return { context, gain, request: 0, wanted: false, abort: new AbortController() }
+  return { context, gain, request: 0, abort: new AbortController() }
 }
 
 function rampVolume({ context, gain }, target, seconds) {
@@ -40,47 +40,30 @@ async function loadTrack({ context, abort }) {
 
 export default function AmbientMusic() {
   const player = useRef(null)
+  const button = useRef(null)
+  const pendingAutoplay = useRef(true)
   const [enabled, setEnabled] = useState(false)
   const [failed, setFailed] = useState(false)
 
-  useEffect(() => () => {
-    const sound = player.current
-    if (!sound) return
-    player.current = null
-    clearTimeout(sound.pauseTimer)
-    sound.abort.abort()
-    sound.context.close().catch(() => {})
-  }, [])
-
-  async function toggleMusic() {
+  const startMusic = useCallback(async () => {
     let sound
     let request
     try {
       sound = player.current ??= createPlayer()
       request = ++sound.request
-      sound.wanted = !sound.wanted
-      setEnabled(sound.wanted)
       setFailed(false)
       clearTimeout(sound.pauseTimer)
 
-      if (!sound.wanted) {
-        rampVolume(sound, 0, fadeOut)
-        sound.pauseTimer = setTimeout(() => {
-          sound.context.suspend().catch(() => {})
-        }, fadeOut * 1000 + 80)
-        return
-      }
+      // Call resume before awaiting the track so a click can unlock playback.
+      const running = sound.context.resume()
+      sound.track ??= loadTrack(sound).catch(error => {
+        sound.track = null
+        throw error
+      })
+      const [, buffer] = await Promise.all([running, sound.track])
 
-      // Resume inside the button gesture so browsers allow audio playback.
-      await sound.context.resume()
       if (player.current !== sound || sound.request !== request) return
       if (!sound.source) {
-        sound.track ??= loadTrack(sound).catch(error => {
-          sound.track = null
-          throw error
-        })
-        const buffer = await sound.track
-        if (player.current !== sound || sound.request !== request) return
         const source = sound.context.createBufferSource()
         source.buffer = buffer
         source.loop = true
@@ -91,19 +74,57 @@ export default function AmbientMusic() {
         sound.source = source
       }
       rampVolume(sound, volume, fadeIn)
-    } catch {
+      pendingAutoplay.current = false
+      setEnabled(true)
+    } catch (error) {
       if (sound && (player.current !== sound || sound.request !== request)) return
-      if (sound) {
-        sound.wanted = false
-        sound.context.suspend().catch(() => {})
-      }
+      if (error.name === 'NotAllowedError' && pendingAutoplay.current) return
+      pendingAutoplay.current = false
+      sound?.context.suspend().catch(() => {})
       setEnabled(false)
       setFailed(true)
     }
+  }, [])
+
+  useEffect(() => {
+    function unlockMusic(event) {
+      if (pendingAutoplay.current && event.isTrusted && !button.current?.contains(event.target)) {
+        startMusic()
+      }
+    }
+
+    document.addEventListener('click', unlockMusic, true)
+    document.addEventListener('keydown', unlockMusic, true)
+    startMusic()
+
+    return () => {
+      document.removeEventListener('click', unlockMusic, true)
+      document.removeEventListener('keydown', unlockMusic, true)
+      const sound = player.current
+      if (!sound) return
+      player.current = null
+      clearTimeout(sound.pauseTimer)
+      sound.abort.abort()
+      sound.context.close().catch(() => {})
+    }
+  }, [startMusic])
+
+  function toggleMusic() {
+    if (!enabled) {
+      startMusic()
+      return
+    }
+    const sound = player.current
+    sound.request++
+    setEnabled(false)
+    rampVolume(sound, 0, fadeOut)
+    sound.pauseTimer = setTimeout(() => {
+      sound.context.suspend().catch(() => {})
+    }, fadeOut * 1000 + 80)
   }
 
   return <>
-    <button type="button" className={'audio-switch' + (enabled ? ' playing' : '')} aria-label="Background music"
+    <button ref={button} type="button" className={'audio-switch' + (enabled ? ' playing' : '')} aria-label="Background music"
       aria-pressed={enabled} onClick={toggleMusic}>
       <span className="waveform" aria-hidden="true"><i /><i /><i /><i /><i /></span>
       <span>Music {enabled ? 'on' : 'off'}</span>
