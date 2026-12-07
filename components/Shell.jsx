@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Icon, OrbitMark, Saucer } from './Icons'
+import AmbientMusic from './AmbientMusic'
 import Entry from './Entry'
 import Guide from './Guide'
 import Sky from './Sky'
@@ -81,6 +82,7 @@ export default function Shell({ children }) {
         })}
       </nav>
       <div className="header-controls">
+        <AmbientMusic />
         <button className="square menu-toggle" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-controls="main-nav" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           <Icon name={menu ? 'close' : 'menu'} />
         </button>

@@ -167,8 +167,9 @@
 .contact-error { color: #ffb8a8 }
 
 @media(max-width: 900px) and (min-width: 681px) {
-  .topbar { grid-template-columns: 1fr auto }
-  .topbar .header-controls { display: none }
+  .topbar { grid-template-columns: auto 1fr auto; gap: 14px }
+  .main-nav { justify-content: center; gap: clamp(11px, 1.9vw, 20px) }
+  .audio-switch { padding-inline: 8px; gap: 7px }
 }
 @media(max-width: 680px) {
   .hero-scroll { bottom: 26px }

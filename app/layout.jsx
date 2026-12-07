@@ -9,7 +9,7 @@ const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VE
 export const metadata = {
   metadataBase: new URL(vercelDomain
     ? 'https://' + vercelDomain
-    : 'https://parikshat-lunarfolio.earnedflute5.chatgpt.site'),
+    : ''),
   title: 'Parikshat Singh — Lunarfolio',
   description: '',
   openGraph: {

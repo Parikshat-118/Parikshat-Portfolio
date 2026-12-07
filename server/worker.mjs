@@ -1,5 +1,5 @@
 // Asset and portfolio data constants are assembled by scripts/build-worker.mjs.
-const types={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',txt:'text/plain',json:'application/json',jpg:'image/jpeg',webp:'image/webp',svg:'image/svg+xml',woff2:'font/woff2',ttf:'font/ttf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}
+const types={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',txt:'text/plain',json:'application/json',jpg:'image/jpeg',webp:'image/webp',svg:'image/svg+xml',woff2:'font/woff2',ttf:'font/ttf',mp3:'audio/mpeg',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}
 export default {async fetch(request,env){
  const url=new URL(request.url)
  const readActivity=()=>loadActivity(data.catalog,env)
